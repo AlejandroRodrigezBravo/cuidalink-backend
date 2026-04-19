@@ -1,0 +1,39 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: cuidalink-mysql
+    environment:
+      MYSQL_DATABASE: cuidalink
+      MYSQL_USER: cuidalink
+      MYSQL_PASSWORD: cuidalink_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: cuidalink-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: cuidalink
+      DB_USERNAME: cuidalink
+      DB_PASSWORD: cuidalink_dev
+      JWT_SECRET: cuidalink-dev-secret-key-change-in-production-min-256-bits-long-key
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/cuidalink?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Europe/Madrid
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:

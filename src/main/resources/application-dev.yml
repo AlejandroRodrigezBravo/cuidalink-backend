@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/cuidalink?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Europe/Madrid
+    username: ${DB_USERNAME:cuidalink}
+    password: ${DB_PASSWORD:cuidalink_dev}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    com.cuidalink: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
